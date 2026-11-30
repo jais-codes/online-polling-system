@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VoteSphere dashboard with poll statistics, recent polls and activity.">
+  <title>Dashboard | VoteSphere</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="java/dashboard.js" defer></script>
+</head>
+<body class="app">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="dashboard.html">
+      <img src="assets/favicon.svg" alt="VoteSphere logo" width="34" height="34">
+      <span>VoteSphere</span>
+    </a>
+    <nav aria-label="Main navigation">
+        <ul>
+      <li data-roles="admin creator voter"><a href="dashboard.html">Dashboard</a></li>
+      <li data-roles="admin creator voter"><a href="polls.html">All Polls</a></li>
+      <li data-roles="admin creator"><a href="create-poll.html">Create Poll</a></li>
+      <li data-roles="admin creator voter"><a href="results.html">Results</a></li>
+      <li data-roles="admin"><a href="users.html">User Management</a></li>
+      <li data-roles="admin creator"><a href="reports.html">Reports</a></li>
+      <li><a href="index.html" id="logoutLink">Logout</a></li>
+        </ul>
+    </nav>
+    <p class="sidebar-note"><small>College demo prototype.<br>Not for real elections.</small></p>
+  </aside>
+
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">&#9776;</button>
+    <span class="crumb">Dashboard</span>
+    <div class="topbar-user">
+      <span id="userName"></span>
+      <span class="role-badge" id="userRole"></span>
+    </div>
+  </header>
+
+  <main class="content" id="main">
+
+    <section class="welcome" aria-labelledby="welcomeTitle">
+      <h1 id="welcomeTitle">Welcome back!</h1>
+      <p id="welcomeText"></p>
+      <p><q>Every vote counts, every voice matters.</q></p>
+    </section>
+
+    <section class="stat-grid" aria-label="Statistics">
+      <article class="card stat-card">
+        <h2>Total Polls</h2>
+        <p class="stat-number" id="statPolls">0</p>
+        <small>Created on the platform</small>
+      </article>
+      <article class="card stat-card">
+        <h2>Total Votes</h2>
+        <p class="stat-number" id="statVotes">0</p>
+        <small>Received so far</small>
+      </article>
+      <article class="card stat-card">
+        <h2>Active Polls</h2>
+        <p class="stat-number" id="statActive">0</p>
+        <small>Open for voting now</small>
+      </article>
+      <article class="card stat-card">
+        <h2 id="statFourthLabel">Registered Users</h2>
+        <p class="stat-number" id="statFourth">0</p>
+        <small>Based on your role</small>
+      </article>
+    </section>
+
+    <div class="dash-columns">
+      <section class="card" aria-labelledby="recentHeading">
+        <h2 id="recentHeading">Recent Polls</h2>
+        <ol class="recent-list" id="recentPolls"></ol>
+        <a class="btn btn-sm" href="polls.html">View all polls</a>
+      </section>
+
+      <section class="card" aria-labelledby="activityHeading">
+        <h2 id="activityHeading">Recent Activity</h2>
+        <ul class="activity-list" id="recentActivity"></ul>
+      </section>
+    </div>
+
+    <section class="card quick" aria-labelledby="quickHeading">
+      <h2 id="quickHeading">Quick Navigation</h2>
+      <div class="shortcut-grid">
+        <a class="shortcut" href="polls.html" data-roles="admin creator voter">Browse Polls<small>Find a poll and vote</small></a>
+        <a class="shortcut" href="create-poll.html" data-roles="admin creator">Create a Poll<small>Publish a new question</small></a>
+        <a class="shortcut" href="results.html" data-roles="admin creator voter">View Results<small>See how votes are going</small></a>
+        <a class="shortcut" href="users.html" data-roles="admin">Manage Users<small>Add, edit or remove users</small></a>
+        <a class="shortcut" href="reports.html" data-roles="admin creator">Open Reports<small>Charts and summaries</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>VoteSphere &ndash; CSE326 project by Team Ignite. Demo only, not for real elections.</small>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to VoteSphere, a role-based online polling and voting system (college prototype).">
+  <title>Sign in | VoteSphere</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/index.css">
+  <script src="java/auth.js" defer></script>
+</head>
+<body class="login-body">
+  <a class="skip-link" href="#loginMain">Skip to sign-in form</a>
+
+  <main class="login-layout">
+
+    <section class="login-hero" aria-label="About VoteSphere">
+      <div class="hero-brand">
+        <svg width="54" height="54" viewBox="0 0 64 64" role="img" aria-label="VoteSphere logo">
+          <rect width="64" height="64" rx="14" fill="#C6A75E"/>
+          <circle cx="32" cy="32" r="18" fill="none" stroke="#1F2A44" stroke-width="4"/>
+          <polyline points="23,32 30,39 42,25" fill="none" stroke="#1F2A44" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>VoteSphere</h1>
+      </div>
+      <p class="hero-tag">Online Polling and Voting System</p>
+    </section>
+
+    <section class="login-panel" id="loginMain">
+      <article class="card login-card">
+        <header>
+          <h2 id="formHeading">Welcome back</h2>
+          <p id="formIntro">Sign in to continue to your dashboard.</p>
+        </header>
+
+        <p class="notice notice-success" id="formSuccess" role="status" hidden></p>
+
+        <form id="loginForm" novalidate>
+          <p class="notice notice-error" id="formError" role="alert" hidden></p>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@votesphere.demo" autocomplete="username">
+            <span class="error-text" id="emailError"></span>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password">
+            <span class="error-text" id="passwordError"></span>
+          </div>
+
+          <div class="row-between">
+            <label class="check"><input type="checkbox" id="showPassword"> Show password</label>
+            <label class="check"><input type="checkbox" id="remember"> Remember me</label>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+        </form>
+
+        <form id="registerForm" novalidate hidden>
+          <div class="field">
+            <label for="regName">Full name</label>
+            <input type="text" id="regName" autocomplete="name">
+            <span class="error-text" id="regNameError"></span>
+          </div>
+          <div class="field">
+            <label for="regEmail">Email address</label>
+            <input type="email" id="regEmail" autocomplete="email">
+            <span class="error-text" id="regEmailError"></span>
+          </div>
+          <div class="field">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" autocomplete="new-password">
+            <span class="error-text" id="regPasswordError"></span>
+          </div>
+          <div class="field">
+            <label for="regConfirm">Confirm password</label>
+            <input type="password" id="regConfirm" autocomplete="new-password">
+            <span class="error-text" id="regConfirmError"></span>
+          </div>
+          <div class="row-between">
+            <label class="check"><input type="checkbox" id="showRegPassword"> Show passwords</label>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Create account</button>
+        </form>
+
+        <p class="switch-text" id="switchText">New here? <a href="#registerForm" id="showRegister">Create an account</a></p>
+        <p class="switch-text" id="backText" hidden><a href="#loginForm" id="backToLogin">&larr; Back to sign in</a></p>
+
+        <details class="demo-details">
+          <summary>Demo accounts</summary>
+          <table class="demo-table">
+            <caption>Password for all accounts: <code>demo123</code></caption>
+            <thead>
+              <tr><th>Role</th><th>Email</th><th>Fill</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Admin</td>
+                <td>admin@votesphere.demo</td>
+                <td><button class="fill-btn" type="button" data-email="admin@votesphere.demo">Use</button></td>
+              </tr>
+              <tr>
+                <td>Poll Creator</td>
+                <td>creator@votesphere.demo</td>
+                <td><button class="fill-btn" type="button" data-email="creator@votesphere.demo">Use</button></td>
+              </tr>
+              <tr>
+                <td>Voter</td>
+                <td>voter@votesphere.demo</td>
+                <td><button class="fill-btn" type="button" data-email="voter@votesphere.demo">Use</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+
+        <aside class="security-note" aria-label="Security notice">
+          <p><strong>Demonstration only.</strong> This is a front-end college prototype.
+            Users, polls and votes are kept in your browser, so anyone can read or change them with the developer tools.
+            <mark>do not use it for real elections.</mark></p>
+          <button class="reset-link" type="button" id="resetDemo">Reset demo data</button>
+        </aside>
+      </article>
+    </section>
+  </main>
+
+  <footer class="login-footer">
+    <address>
+      <strong>VoteSphere</strong> &ndash; CSE326 project by Team Ignite &middot;
+      <a href="mailto:support@votesphere.demo" title="Send us an email">support@votesphere.demo</a>
+    </address>
+    <small>Built with <abbr title="HyperText Markup Language">HTML5</abbr>,
+      <abbr title="Cascading Style Sheets">CSS3</abbr> and vanilla JavaScript.
+      Learn more at <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener" title="Opens in a new tab">MDN Web Docs</a>.</small>
+  </footer>
+
+
+</body>
+</html>
